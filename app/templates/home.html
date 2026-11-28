@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Turn receipt photos into a clean expense report</h1>
+  <p>Send your receipts to Claude. Claude reads them and saves each one here. You review, fix anything that looks wrong, approve, and export a CSV for your accountant.</p>
+  <p class="muted">The app itself has no AI inside, so it costs almost nothing to run. Your own Claude plan does the reading.</p>
+  <div class="row"><a class="btn" href="/signup">Create an account</a> <a class="btn ghost" href="/login">Log in</a></div>
+</div>
+<div class="card">
+  <h2>How it works</h2>
+  <ol>
+    <li>Connect Claude to ReceiptBox (one link, about a minute).</li>
+    <li>Tell Claude: "Add these receipts" and attach the photos.</li>
+    <li>They appear here as <strong>pending</strong>. Edit, approve, export.</li>
+  </ol>
+</div>
+{% endblock %}

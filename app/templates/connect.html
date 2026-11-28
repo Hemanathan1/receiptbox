@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Connect Claude - ReceiptBox{% endblock %}
+{% block content %}
+<h1>Connect Claude</h1>
+<div class="card">
+  <h2>Your private connector link</h2>
+  <p>This link is the key to your account. Keep it private.</p>
+  <pre id="mcp-url">{{ mcp_url }}</pre>
+  <button type="button" id="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('mcp-url').textContent).then(function(){document.getElementById('copy-btn').textContent='Copied'})">Copy link</button>
+</div>
+<div class="card">
+  <h2>Add it to Claude</h2>
+  <ol>
+    <li>In Claude, open <strong>Settings &rarr; Connectors</strong> and choose <strong>Add custom connector</strong>.</li>
+    <li>Name it <code>ReceiptBox</code> and paste the link above as the URL. Leave any sign-in fields empty.</li>
+    <li>Start a chat, attach receipt photos and write: <em>"Add these receipts to ReceiptBox."</em></li>
+    <li>Open <a href="/expenses">Expenses</a> to review them.</li>
+  </ol>
+</div>
+{% endblock %}

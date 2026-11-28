@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Expenses - ReceiptBox{% endblock %}
+{% block content %}
+<h1>Expenses</h1>
+{% if pending %}
+<div class="card row" style="justify-content:space-between">
+  <span><strong>{{ pending }}</strong> item(s) waiting for your review.</span>
+  <form method="post" action="/expenses-approve-all"><button type="submit">Approve all</button></form>
+</div>
+{% endif %}
+{% if totals %}
+<div class="card">
+  <h2>Totals</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Category</th><th>Currency</th><th class="num">Total</th></tr>
+    {% for t in totals %}<tr><td>{{ t.category }}</td><td>{{ t.currency }}</td><td class="num">{{ "%.2f"|format(t.total) }}</td></tr>{% endfor %}
+  </table></div>
+</div>
+{% endif %}
+<div class="card">
+  <div class="row" style="justify-content:space-between;margin-bottom:8px">
+    <nav>
+      <a href="/expenses">All</a> <a href="/expenses?status=pending">Pending</a> <a href="/expenses?status=approved">Approved</a>
+    </nav>
+    <a class="btn ghost" href="/export.csv">Export CSV</a>
+  </div>
+  {% if expenses %}
+  <div class="table-wrap"><table>
+    <tr><th>Date</th><th>Merchant</th><th>Category</th><th class="num">Amount</th><th>Status</th><th></th></tr>
+    {% for e in expenses %}
+    <tr>
+      <td>{{ e.spent_on }}</td>
+      <td>{{ e.merchant }}{% if e.notes %}<div class="muted">{{ e.notes }}</div>{% endif %}</td>
+      <td>{{ e.category }}</td>
+      <td class="num">{{ e.currency }} {{ "%.2f"|format(e.amount) }}</td>
+      <td><span class="pill {{ e.status }}">{{ e.status }}</span></td>
+      <td><a href="/expenses/{{ e.id }}/edit">Edit</a></td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}
+  <p class="muted">Nothing here yet. Ask Claude to add receipts, or see <a href="/connect">how to connect</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

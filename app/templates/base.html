@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}ReceiptBox{% endblock %}</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1c1c1a; --muted:#5d5d58; --line:#e2e2dd; --brand:#1d5c4a; --warn:#8a5a00; --bad:#a32020; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141413; --card:#1e1e1c; --ink:#efefea; --muted:#a8a8a0; --line:#34342f; --brand:#6cc7a8; --warn:#e3b04b; --bad:#ff8c8c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
+  header, main { max-width: 860px; margin: 0 auto; padding: 16px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  header a.logo { font-weight:700; text-decoration:none; color:var(--ink); font-size:1.15rem; }
+  nav { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  a { color:var(--brand); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:16px; }
+  h1 { font-size:1.5rem; margin:.2em 0 .6em; } h2 { font-size:1.1rem; margin:0 0 .6em; }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  input, select, textarea { width:100%; padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); font:inherit; }
+  button, .btn { display:inline-block; padding:9px 16px; border:0; border-radius:8px; background:var(--brand); color:#fff; font:inherit; font-weight:600; cursor:pointer; text-decoration:none; }
+  @media (prefers-color-scheme: dark) { button, .btn { color:#0b1d17; } }
+  button.ghost, .btn.ghost { background:transparent; color:var(--brand); border:1px solid var(--line); }
+  button.danger { background:transparent; color:var(--bad); border:1px solid var(--line); }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .pill { padding:2px 9px; border-radius:99px; font-size:.8rem; border:1px solid var(--line); }
+  .pill.pending { color:var(--warn); } .pill.approved { color:var(--brand); }
+  .error { color:var(--bad); font-weight:600; } .muted { color:var(--muted); }
+  code, pre { font-family: ui-monospace, monospace; font-size:.9rem; }
+  pre { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .table-wrap { overflow-x:auto; }
+  form.inline { display:inline; }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/">ReceiptBox</a>
+  <nav>
+    {% if user %}
+      <a href="/expenses">Expenses</a>
+      <a href="/connect">Connect Claude</a>
+      <form class="inline" method="post" action="/logout"><button class="ghost" type="submit">Log out</button></form>
+    {% else %}
+      <a href="/login">Log in</a> <a class="btn" href="/signup">Sign up</a>
+    {% endif %}
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>
