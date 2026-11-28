@@ -112,3 +112,23 @@ def to_csv(expenses: list[Expense]) -> str:
         writer.writerow([e.id, e.spent_on.isoformat(), _safe_cell(e.merchant), f"{e.amount:.2f}",
                          e.currency, e.category, _safe_cell(e.notes), e.status])
     return out.getvalue()
+
+
+def summary(expenses: list[Expense]) -> dict:
+    """Numbers for the dashboard cards."""
+    per_currency: dict[str, int] = {}
+    per_category: dict[str, int] = {}
+    approved = 0
+    for e in expenses:
+        per_currency[e.currency] = per_currency.get(e.currency, 0) + e.amount_minor
+        per_category[e.category] = per_category.get(e.category, 0) + 1
+        approved += e.status == "approved"
+    count = len(expenses)
+    return {
+        "count": count,
+        "approved": approved,
+        "pending": count - approved,
+        "percent": round(100 * approved / count) if count else 0,
+        "currencies": [{"currency": c, "total": m / 100} for c, m in sorted(per_currency.items())],
+        "categories": sorted(per_category.items(), key=lambda kv: -kv[1]),
+    }

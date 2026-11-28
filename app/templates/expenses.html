@@ -1,28 +1,49 @@
 {% extends "base.html" %}
 {% block title %}Expenses - ReceiptBox{% endblock %}
 {% block content %}
-<h1>Expenses</h1>
-{% if pending %}
-<div class="card row" style="justify-content:space-between">
-  <span><strong>{{ pending }}</strong> item(s) waiting for your review.</span>
+<div class="row spread">
+  <h1>Expenses</h1>
+  <a class="btn ghost" href="/export.csv">Export CSV</a>
+</div>
+
+{% if stats.pending %}
+<div class="banner">
+  <span>{{ stats.pending }} item{{ "s" if stats.pending != 1 }} waiting for your review</span>
   <form method="post" action="/expenses-approve-all"><button type="submit">Approve all</button></form>
 </div>
 {% endif %}
-{% if totals %}
-<div class="card">
-  <h2>Totals</h2>
-  <div class="table-wrap"><table>
-    <tr><th>Category</th><th>Currency</th><th class="num">Total</th></tr>
-    {% for t in totals %}<tr><td>{{ t.category }}</td><td>{{ t.currency }}</td><td class="num">{{ "%.2f"|format(t.total) }}</td></tr>{% endfor %}
-  </table></div>
+
+{% if stats.count %}
+<div class="grid">
+  <div class="card">
+    <h2>Total spent</h2>
+    {% for c in stats.currencies %}
+      <div class="big"><small>{{ c.currency }}</small>{{ "{:,.2f}".format(c.total) }}</div>
+    {% endfor %}
+    <p class="muted" style="margin:8px 0 0">{{ stats.count }} receipt{{ "s" if stats.count != 1 }}</p>
+  </div>
+  <div class="card">
+    <h2>Review progress</h2>
+    <div class="big">{{ stats.percent }}%</div>
+    <div class="bar" role="img" aria-label="{{ stats.approved }} of {{ stats.count }} approved"><span style="width:{{ stats.percent }}%"></span></div>
+    <div class="stat-row"><span><b>{{ stats.approved }}</b> approved</span><span><b>{{ stats.pending }}</b> pending</span></div>
+  </div>
+  <div class="card">
+    <h2>By category</h2>
+    <div class="chips">
+      {% for name, n in stats.categories %}<span class="chip">{{ name }} · {{ n }}</span>{% endfor %}
+    </div>
+  </div>
 </div>
 {% endif %}
+
 <div class="card">
-  <div class="row" style="justify-content:space-between;margin-bottom:8px">
-    <nav>
-      <a href="/expenses">All</a> <a href="/expenses?status=pending">Pending</a> <a href="/expenses?status=approved">Approved</a>
-    </nav>
-    <a class="btn ghost" href="/export.csv">Export CSV</a>
+  <div class="row spread" style="margin-bottom:8px">
+    <div class="tabs">
+      <a href="/expenses" class="{{ 'active' if status == 'all' }}">All</a>
+      <a href="/expenses?status=pending" class="{{ 'active' if status == 'pending' }}">Pending</a>
+      <a href="/expenses?status=approved" class="{{ 'active' if status == 'approved' }}">Approved</a>
+    </div>
   </div>
   {% if expenses %}
   <div class="table-wrap"><table>
@@ -32,14 +53,18 @@
       <td>{{ e.spent_on }}</td>
       <td>{{ e.merchant }}{% if e.notes %}<div class="muted">{{ e.notes }}</div>{% endif %}</td>
       <td>{{ e.category }}</td>
-      <td class="num">{{ e.currency }} {{ "%.2f"|format(e.amount) }}</td>
+      <td class="num">{{ e.currency }} {{ "{:,.2f}".format(e.amount) }}</td>
       <td><span class="pill {{ e.status }}">{{ e.status }}</span></td>
       <td><a href="/expenses/{{ e.id }}/edit">Edit</a></td>
     </tr>
     {% endfor %}
   </table></div>
   {% else %}
-  <p class="muted">Nothing here yet. Ask Claude to add receipts, or see <a href="/connect">how to connect</a>.</p>
+  <div style="text-align:center;padding:28px 8px">
+    <strong>Nothing here yet</strong>
+    <p class="muted">Ask Claude to add receipts and they will show up here for review.</p>
+    <a class="btn" href="/connect">How to connect Claude</a>
+  </div>
   {% endif %}
 </div>
 {% endblock %}

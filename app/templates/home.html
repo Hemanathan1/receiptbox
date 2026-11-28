@@ -1,17 +1,24 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="card">
-  <h1>Turn receipt photos into a clean expense report</h1>
-  <p>Send your receipts to Claude. Claude reads them and saves each one here. You review, fix anything that looks wrong, approve, and export a CSV for your accountant.</p>
-  <p class="muted">The app itself has no AI inside, so it costs almost nothing to run. Your own Claude plan does the reading.</p>
-  <div class="row"><a class="btn" href="/signup">Create an account</a> <a class="btn ghost" href="/login">Log in</a></div>
+<section class="hero">
+  <div>
+    <h1>Your receipts, read by Claude. Checked by you.</h1>
+    <p>Photograph a receipt, send it to Claude, and it lands here ready for review. Fix anything, approve, and hand your accountant one clean CSV.</p>
+    <div class="row"><a class="btn" href="/signup">Create a free account</a> <a class="btn ghost" href="/login">Log in</a></div>
+  </div>
+  <div class="card" aria-label="Example of the review screen">
+    <h2>Example review progress</h2>
+    <div class="big"><small>INR</small>12,480.00</div>
+    <div class="bar" role="img" aria-label="6 of 8 approved"><span style="width:75%"></span></div>
+    <div class="stat-row"><span><b>6</b> approved</span><span><b>2</b> need review</span></div>
+    <p class="muted" style="margin:12px 0 0;font-size:.85rem">Illustration with example numbers.</p>
+  </div>
+</section>
+<h2 style="margin-top:28px">How it works</h2>
+<div class="steps">
+  <div class="card"><div class="step-n">1</div><strong>Connect Claude</strong><p class="muted">Add one private link in Claude's connector settings. It takes about a minute.</p></div>
+  <div class="card"><div class="step-n">2</div><strong>Send receipts</strong><p class="muted">Attach photos and say "Add these receipts." Claude reads the merchant, amount and date.</p></div>
+  <div class="card"><div class="step-n">3</div><strong>Review and export</strong><p class="muted">Edit, approve, and download a CSV. Nothing is final until a person approves it.</p></div>
 </div>
-<div class="card">
-  <h2>How it works</h2>
-  <ol>
-    <li>Connect Claude to ReceiptBox (one link, about a minute).</li>
-    <li>Tell Claude: "Add these receipts" and attach the photos.</li>
-    <li>They appear here as <strong>pending</strong>. Edit, approve, export.</li>
-  </ol>
-</div>
+<p class="muted" style="margin-top:20px">There is no AI inside ReceiptBox. Your own Claude plan does the reading, so the service stays simple and cheap to run.</p>
 {% endblock %}

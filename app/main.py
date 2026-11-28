@@ -137,8 +137,7 @@ def expenses_page(request: Request, status: str = "all", user: User | None = Dep
     everything = services.list_expenses(db, user)
     shown = [e for e in everything if status == "all" or e.status == status]
     return render(request, "expenses.html", user, expenses=shown, status=status,
-                  totals=services.totals(everything),
-                  pending=sum(1 for e in everything if e.status == "pending"))
+                  totals=services.totals(everything), stats=services.summary(everything))
 
 
 def _owned(db: Session, user: User, expense_id: int) -> Expense | None:
