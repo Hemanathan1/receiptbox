@@ -23,9 +23,7 @@ Sign up, log in, see all expenses and totals, edit any field, approve one or all
 
 ## Try it
 
-Live app: `https://YOUR-APP.onrender.com`
-Test login: `demo@receiptbox.app` / `YOUR-DEMO-PASSWORD`
-MCP link: `https://YOUR-APP.onrender.com/mcp?token=YOUR-DEMO-TOKEN`
+Live app: `https://receiptbox-1bz7.onrender.com`
 
 ### Connect it to Claude
 
@@ -37,7 +35,7 @@ MCP link: `https://YOUR-APP.onrender.com/mcp?token=YOUR-DEMO-TOKEN`
 If your Claude plan has no custom connector option, use Claude Desktop with this entry in its config file (needs Node.js; not tested here):
 
 ```json
-{ "mcpServers": { "receiptbox": { "command": "npx", "args": ["mcp-remote", "https://YOUR-APP.onrender.com/mcp?token=YOUR-DEMO-TOKEN"] } } }
+{ "mcpServers": { "receiptbox": { "command": "npx", "args": ["mcp-remote", "https://receiptbox-1bz7.onrender.com/mcp?token-DEMO-TOKEN"] } } }
 ```
 
 ## Run it on your computer
