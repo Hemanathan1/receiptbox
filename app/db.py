@@ -5,12 +5,16 @@ from sqlalchemy import Date, DateTime, ForeignKey, Integer, String, create_engin
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, sessionmaker
 
 
-def _database_url() -> str:
-    url = os.getenv("DATABASE_URL", "sqlite:///./receiptbox.db")
-    # Some hosts still hand out the old "postgres://" form.
-    if url.startswith("postgres://"):
-        url = "postgresql://" + url[len("postgres://"):]
+def normalize_url(url: str) -> str:
+    """Makes a host-provided database URL work with the psycopg2 driver we install."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg2://" + url[len(prefix):]
     return url
+
+
+def _database_url() -> str:
+    return normalize_url(os.getenv("DATABASE_URL", "sqlite:///./receiptbox.db"))
 
 
 DATABASE_URL = _database_url()
